@@ -1,81 +1,81 @@
 <p align="center">
-  <img src="public/images/banner.png" alt="Christmas Bucket List: a vintage banner with lace, a Christmas tree, gifts, bells and a gingerbread man" width="100%">
+  <img src="public/images/banner.png" alt="Christmas Bucket List: banner vintage con encaje, árbol de Navidad, regalos, campanas y un muñeco de jengibre" width="100%">
 </p>
 
 <h1 align="center">🎄 Christmas Bucket List</h1>
 
-<p align="center"><em>Write down the little things that make December yours, then let an envelope pick one for today.</em></p>
+<p align="center"><em>Anota las pequeñas cosas que hacen tuyo a diciembre y deja que un sobre elija una para hoy.</em></p>
 
-## 💌 About
+## 💌 Acerca del proyecto
 
-Christmas Bucket List is a small web app for planning the season slowly. You keep your Christmas activities on an agenda-style page, open one surprise envelope a day, and look back on what you did each year. Everything stays in your browser: there is no account and no backend.
+Christmas Bucket List es una pequeña aplicación web para vivir la temporada sin afán. Guardas tus actividades navideñas en una hoja de agenda, abres un sobre sorpresa al día y recuerdas lo que hiciste cada año. Todo queda en tu navegador: no hay cuentas ni backend.
 
-The app’s interface is in **Spanish**, with dates formatted for `es-CO`.
+La interfaz está en **español**, con fechas en formato `es-CO`.
 
-## ✨ Features
+## ✨ Funcionalidades
 
-**Home**
-- A welcome message with today’s date and a discreet progress note.
-- The **daily surprise**: tap the envelope to reveal a collectible card with one of your pending activities.
-- Once opened, the same card stays for the whole day, without replaying the animation.
-- Mark the surprise as done straight from the card.
+**Inicio**
+- Mensaje de bienvenida con la fecha de hoy y el progreso en un texto discreto.
+- **Sorpresa diaria:** al tocar el sobre se revela una carta coleccionable con una actividad pendiente.
+- Una vez abierta, la carta permanece todo el día sin repetir la animación.
+- Puedes marcar la sorpresa como hecha desde la carta.
 
-**Mi lista (My list)**
-- All activities on a single paper sheet, each with a name and a description.
-- Add and edit through a modal.
-- Mark activities as done, or undo it.
-- A custom confirmation dialog before deleting.
+**Mi lista**
+- Todas las actividades en una sola hoja, cada una con nombre y descripción.
+- Creación y edición mediante un modal.
+- Marcar actividades como hechas o deshacerlo.
+- Confirmación personalizada antes de eliminar.
 
-**Seguimiento (Tracker)**
-- Completed, pending and total counts, plus a progress bar.
-- A history by date of surprises and completed activities.
-- A season selector to revisit previous Christmases.
+**Seguimiento**
+- Actividades completadas, pendientes y totales, con barra de progreso.
+- Historial por fecha de sorpresas y actividades realizadas.
+- Selector de temporada para volver a Navidades anteriores.
 
-## 🎀 Design & Experience
+## 🎀 Diseño y experiencia
 
-The app is meant to feel like handmade Christmas stationery rather than a dashboard.
+La idea es que se sienta como papelería navideña hecha a mano y no como un panel administrativo.
 
-- **Colours:** cherry red, pine green and cream.
-- **Textures:** a picnic-check background, lace edges, aged paper and stitched borders, all drawn with CSS.
-- **Type:** *Parisienne* for titles and *Fraunces* for reading, loaded from Google Fonts.
-- **Details:** die-cut emoji stickers (they look slightly different on each operating system), an opening flap and a card that turns into view.
-- **Comfort:** responsive layout, visible keyboard focus and support for reduced motion. On Home, the surprise scales down to fit shorter screens; very small or landscape phones may still scroll.
+- **Colores:** rojo cereza, verde pino y crema.
+- **Texturas:** fondo de cuadros, encaje, papel envejecido y costuras, todo hecho con CSS.
+- **Tipografías:** *Parisienne* para los títulos y *Fraunces* para leer, desde Google Fonts.
+- **Detalles:** stickers de emoji troquelados (varían según el sistema operativo), solapa que se abre y carta que gira al aparecer.
+- **Comodidad:** diseño responsive, foco visible con teclado y soporte para movimiento reducido. En Inicio, la sorpresa se reduce en pantallas bajas; en celulares muy pequeños o acostados puede haber scroll.
 
-## 🧵 Tech Stack
+## 🧵 Tecnologías
 
-| Area | Tools |
+| Área | Herramientas |
 |---|---|
-| UI | React 18, TypeScript (strict mode) |
-| Routing | React Router 6 (hash router) |
-| Styling | Tailwind CSS 4 and custom CSS |
-| Icons | Lucide React |
-| Build | Vite 6 |
-| Storage | Browser `localStorage` |
+| Interfaz | React 18, TypeScript (modo estricto) |
+| Navegación | React Router 6 (hash router) |
+| Estilos | Tailwind CSS 4 y CSS propio |
+| Iconos | Lucide React |
+| Compilación | Vite 6 |
+| Almacenamiento | `localStorage` del navegador |
 
-## 🗂️ Project Structure
+## 🗂️ Estructura del proyecto
 
 ```text
 .
 ├── public/images/banner.png
 ├── src/
-│   ├── assets/styles/index.css    # theme, textures, envelope and card
+│   ├── assets/styles/index.css    # tema, texturas, sobre y carta
 │   ├── components/
-│   │   ├── layout/Layout.tsx      # navigation and page frame
+│   │   ├── layout/Layout.tsx      # menú y marco de la página
 │   │   └── ui/index.tsx           # Paper, Sticker, Title, Progress, StorageError
-│   ├── constants/index.ts         # storage key, routes, stickers
+│   ├── constants/index.ts         # clave de almacenamiento, rutas, stickers
 │   ├── hooks/
-│   │   ├── useFitHeight.ts        # scales the surprise to the screen height
-│   │   ├── useSeason.ts           # reads and updates the current season
-│   │   └── useToday.ts            # notices when the day changes
-│   ├── models/index.ts            # domain types
+│   │   ├── useFitHeight.ts        # ajusta la sorpresa al alto de la pantalla
+│   │   ├── useSeason.ts           # lee y actualiza la temporada actual
+│   │   └── useToday.ts            # detecta el cambio de día
+│   ├── models/index.ts            # tipos del dominio
 │   ├── routes/index.tsx
 │   ├── services/
-│   │   ├── season.ts              # business rules (pure functions)
-│   │   └── storage.ts             # the only file that touches localStorage
-│   ├── utils/date.ts              # local dates and season year
+│   │   ├── season.ts              # reglas de negocio (funciones puras)
+│   │   └── storage.ts             # lo único que usa localStorage
+│   ├── utils/date.ts              # fechas locales y año de la temporada
 │   ├── views/
 │   │   ├── bucket-list/
-│   │   ├── daily-activity/        # surprise block, shown inside Home
+│   │   ├── daily-activity/        # sorpresa, se muestra en Inicio
 │   │   ├── home/
 │   │   └── tracker/
 │   ├── App.tsx
@@ -86,30 +86,30 @@ The app is meant to feel like handmade Christmas stationery rather than a dashbo
 └── vite.config.ts
 ```
 
-Domain types live in a single `models` folder, since separate `interfaces` would have duplicated them.
+Los tipos del dominio están en una sola carpeta `models`, porque separar `interfaces` los habría duplicado.
 
-## 🕯️ Getting Started
+## 🕯️ Cómo empezar
 
-You need **Node.js 20 or later** and npm. From the folder that contains `package.json`:
+Necesitas **Node.js 20 o superior** y npm. Desde la carpeta donde está `package.json`:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the address Vite prints in the terminal (usually `http://localhost:5173`).
+Luego abre la dirección que muestra la terminal (normalmente `http://localhost:5173`).
 
-## 🔔 Available Scripts
+## 🔔 Scripts disponibles
 
-| Command | What it does |
+| Comando | Qué hace |
 |---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Type-checks, then builds for production into `dist/` |
-| `npm run preview` | Serves the production build locally |
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Revisa los tipos y compila para producción en `dist/` |
+| `npm run preview` | Sirve localmente la versión compilada |
 
-## ❄️ Data Persistence
+## ❄️ Persistencia de datos
 
-Data is stored in `localStorage` under the key `christmas-bucket-list`, grouped by season:
+Los datos se guardan en `localStorage` con la clave `christmas-bucket-list`, agrupados por temporada:
 
 ```text
 {
@@ -123,11 +123,11 @@ Data is stored in `localStorage` under the key `christmas-bucket-list`, grouped 
 }
 ```
 
-- **Seasons don’t mix.** Each year has its own list and history. January 1–6 still counts towards the previous Christmas.
-- **One surprise per day.** It is chosen at random from pending activities when you open the envelope, and saved under that date.
-- **History keeps its memory.** A surprise stores a copy of the text, so its history entry survives later edits or deletion. Deleting an activity does remove its completion record and changes the counts.
-- **Careful with bad data.** If the stored data can’t be read, the app shows a warning and does not overwrite it.
+- **Las temporadas no se mezclan.** Cada año tiene su lista e historial. Del 1 al 6 de enero todavía cuenta para la Navidad anterior.
+- **Una sorpresa por día.** Se elige al azar entre las pendientes cuando abres el sobre y se guarda con esa fecha.
+- **El historial conserva la memoria.** La sorpresa guarda una copia del texto, así que sigue en el historial aunque edites o elimines la actividad. Eliminar una actividad sí borra su registro de realizada y cambia los totales.
+- **Cuidado con datos dañados.** Si no se pueden leer, la aplicación avisa y no los sobrescribe.
 
-Data belongs to one browser on one device. Clearing site data erases it.
+Los datos pertenecen a un navegador en un dispositivo. Si borras los datos del sitio, se pierden.
 
-<p align="center">♥ Made for slow December evenings ♥</p>
+<p align="center">♥ Hecho para las tardes lentas de diciembre ♥</p>
