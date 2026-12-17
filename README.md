@@ -1,83 +1,89 @@
 <p align="center">
-  <img src="public/images/banner.png" alt="Christmas Bucket List: banner vintage con encaje, árbol de Navidad, regalos, campanas y un muñeco de jengibre" width="100%">
+  <img src="public/images/banner.png" alt="Banner pixel art de Christmas Bucket List: calendario de diciembre, sobre, carta coleccionable y pueblito nevado" width="100%">
 </p>
 
 <h1 align="center">🎄 Christmas Bucket List</h1>
 
-<p align="center"><em>Anota las pequeñas cosas que hacen tuyo a diciembre y deja que un sobre elija una para hoy.</em></p>
+<p align="center"><em>Un diario navideño hecho a mano, con un pueblito pixelado dentro.</em></p>
 
-## 💌 Acerca del proyecto
+Aplicación web para planear tu diciembre, descubrir una actividad sorpresa cada día y guardar los recuerdos de cada Navidad. No tiene cuentas ni backend: todo queda en tu navegador.
 
-Christmas Bucket List es una pequeña aplicación web para vivir la temporada sin afán. Guardas tus actividades navideñas en una hoja de agenda, abres un sobre sorpresa al día y recuerdas lo que hiciste cada año. Todo queda en tu navegador: no hay cuentas ni backend.
+## ✨ Qué puedes hacer
 
-La interfaz está en **español**, con fechas en formato `es-CO`.
+| Sección | Qué encuentras |
+|---|---|
+| 🏠 **Inicio** | Portada del año, saludo, fecha, frase del día, progreso y el sobre sorpresa |
+| 📝 **Mi lista** | Crear, editar, completar, deshacer y eliminar actividades (nombre y descripción) |
+| 🗓️ **Calendario** | Diciembre con los días por llegar, hoy, sin abrir, descubiertos y completados |
+| 💌 **Colección** | Álbum de las cartas descubiertas, con su fecha y estado |
+| 📔 **Mis Navidades** | Un diario por año, con resumen, calendario, cartas e historial |
 
-## ✨ Funcionalidades
+En celular, «Mis Navidades» aparece en el menú como **Diarios**.
 
-**Inicio**
-- Mensaje de bienvenida con la fecha de hoy y el progreso en un texto discreto.
-- **Sorpresa diaria:** al tocar el sobre se revela una carta coleccionable con una actividad pendiente.
-- Una vez abierta, la carta permanece todo el día sin repetir la animación.
-- Puedes marcar la sorpresa como hecha desde la carta.
+## 🎁 Cómo funciona la sorpresa
 
-**Mi lista**
-- Todas las actividades en una sola hoja, cada una con nombre y descripción.
-- Creación y edición mediante un modal.
-- Marcar actividades como hechas o deshacerlo.
-- Confirmación personalizada antes de eliminar.
+- Del **1 al 31 de diciembre** puedes abrir un sobre al día.
+- La actividad se elige al azar entre las pendientes, dando prioridad a las que no han salido.
+- La carta se mantiene todo el día y conserva el texto que tenía al descubrirla.
+- Un día que no abres el sobre queda sin carta.
+- **Descubrir no es completar:** marcas la actividad como hecha cuando la vivas, y aparece un sello y un mensaje de celebración.
+- Al eliminar una actividad, se confirma primero. Sus cartas y sellos se conservan.
 
-**Seguimiento**
-- Actividades completadas, pendientes y totales, con barra de progreso.
-- Historial por fecha de sorpresas y actividades realizadas.
-- Selector de temporada para volver a Navidades anteriores.
+## 🎀 Identidad visual: Cozy 8-bit + Scrapbook
 
-## 🎀 Diseño y experiencia
-
-La idea es que se sienta como papelería navideña hecha a mano y no como un panel administrativo.
-
-- **Colores:** rojo cereza, verde pino y crema.
-- **Texturas:** fondo de cuadros, encaje, papel envejecido y costuras, todo hecho con CSS.
-- **Tipografías:** *Parisienne* para los títulos y *Fraunces* para leer, desde Google Fonts.
-- **Detalles:** stickers de emoji troquelados (varían según el sistema operativo), solapa que se abre y carta que gira al aparecer.
-- **Comodidad:** diseño responsive, foco visible con teclado y soporte para movimiento reducido. En Inicio, la sorpresa se reduce en pantallas bajas; en celulares muy pequeños o acostados puede haber scroll.
+- **Colores:** rojo cereza, verde pino, crema, marfil, dorado y kraft.
+- **Lettering** (incluido en el proyecto, con sus licencias): *Sniglet* para títulos, *Gochi Hand* para frases, *Pixelify Sans* para etiquetas y *Nunito* para leer.
+- **Scrapbook:** cuadros, hojas recortadas, cinta adhesiva, renglones, anillas y sellos.
+- **8-bit:** dibujos propios en SVG y un pueblito que enciende una ventana por cada carta descubierta.
+- **Comodidad:** diseño adaptable, áreas seguras, foco visible y movimiento reducido. En celulares pequeños, Inicio tiene scroll.
 
 ## 🧵 Tecnologías
 
-| Área | Herramientas |
-|---|---|
-| Interfaz | React 18, TypeScript (modo estricto) |
-| Navegación | React Router 6 (hash router) |
-| Estilos | Tailwind CSS 4 y CSS propio |
-| Iconos | Lucide React |
-| Compilación | Vite 6 |
-| Almacenamiento | `localStorage` del navegador |
+- React 18 y TypeScript en modo estricto
+- Vite 6
+- Tailwind CSS 4 y CSS propio
+- React Router 6 (hash router)
+- Lucide React para los iconos de acción
+- `localStorage` para guardar los datos
 
-## 🗂️ Estructura del proyecto
+## 🕯️ Cómo empezar
+
+Necesitas **Node.js 20 o superior** y npm. En la carpeta donde está `package.json`:
+
+```bash
+npm install
+npm run dev
+```
+
+Abre la dirección que muestra la terminal (normalmente `http://localhost:5173`).
+
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Inicia el servidor de desarrollo |
+| `npm run build` | Revisa los tipos y compila en `dist/` |
+| `npm run preview` | Sirve localmente la versión compilada |
+
+## 🗂️ Estructura
 
 ```text
 .
 ├── public/images/banner.png
 ├── src/
-│   ├── assets/styles/index.css    # tema, texturas, sobre y carta
+│   ├── assets/
+│   │   ├── fonts/            # tipografías y licencias
+│   │   └── styles/index.css  # identidad visual
 │   ├── components/
-│   │   ├── layout/Layout.tsx      # menú y marco de la página
-│   │   └── ui/index.tsx           # Paper, Sticker, Title, Progress, StorageError
-│   ├── constants/index.ts         # clave de almacenamiento, rutas, stickers
-│   ├── hooks/
-│   │   ├── useFitHeight.ts        # ajusta la sorpresa al alto de la pantalla
-│   │   ├── useSeason.ts           # lee y actualiza la temporada actual
-│   │   └── useToday.ts            # detecta el cambio de día
-│   ├── models/index.ts            # tipos del dominio
-│   ├── routes/index.tsx
-│   ├── services/
-│   │   ├── season.ts              # reglas de negocio (funciones puras)
-│   │   └── storage.ts             # lo único que usa localStorage
-│   ├── utils/date.ts              # fechas locales y año de la temporada
-│   ├── views/
-│   │   ├── bucket-list/
-│   │   ├── daily-activity/        # sorpresa, se muestra en Inicio
-│   │   ├── home/
-│   │   └── tracker/
+│   │   ├── common/           # carta, calendario y álbum
+│   │   ├── layout/           # menú y marco de página
+│   │   └── ui/               # piezas compartidas y pixel art
+│   ├── constants/            # rutas, clave de datos y frases
+│   ├── hooks/                # temporada, cambio de día y ajuste de altura
+│   ├── models/               # tipos del dominio
+│   ├── routes/
+│   ├── services/             # reglas de negocio y almacenamiento
+│   ├── utils/                # fechas
+│   ├── views/                # bucket-list, calendar, collection,
+│   │                         # daily-activity, home y stories
 │   ├── App.tsx
 │   └── main.tsx
 ├── index.html
@@ -86,48 +92,14 @@ La idea es que se sienta como papelería navideña hecha a mano y no como un pan
 └── vite.config.ts
 ```
 
-Los tipos del dominio están en una sola carpeta `models`, porque separar `interfaces` los habría duplicado.
+## ❄️ Tus recuerdos
 
-## 🕯️ Cómo empezar
+Los datos se guardan en `localStorage` con la clave `christmas-bucket-list`, separados por temporada:
 
-Necesitas **Node.js 20 o superior** y npm. Desde la carpeta donde está `package.json`:
+- Cada año tiene su lista, calendario, cartas y resumen. Del 1 al 6 de enero todavía cuenta para la Navidad anterior.
+- Las temporadas anteriores son de solo lectura.
+- Si los datos no se pueden leer, la app avisa y no los sobrescribe.
 
-```bash
-npm install
-npm run dev
-```
-
-Luego abre la dirección que muestra la terminal (normalmente `http://localhost:5173`).
-
-## 🔔 Scripts disponibles
-
-| Comando | Qué hace |
-|---|---|
-| `npm run dev` | Inicia el servidor de desarrollo |
-| `npm run build` | Revisa los tipos y compila para producción en `dist/` |
-| `npm run preview` | Sirve localmente la versión compilada |
-
-## ❄️ Persistencia de datos
-
-Los datos se guardan en `localStorage` con la clave `christmas-bucket-list`, agrupados por temporada:
-
-```text
-{
-  version: 1,
-  seasons: {
-    "2026": {
-      activities: [{ id, name, description, completedOn }],
-      draws: { "2026-12-16": { activityId, name, description } }
-    }
-  }
-}
-```
-
-- **Las temporadas no se mezclan.** Cada año tiene su lista e historial. Del 1 al 6 de enero todavía cuenta para la Navidad anterior.
-- **Una sorpresa por día.** Se elige al azar entre las pendientes cuando abres el sobre y se guarda con esa fecha.
-- **El historial conserva la memoria.** La sorpresa guarda una copia del texto, así que sigue en el historial aunque edites o elimines la actividad. Eliminar una actividad sí borra su registro de realizada y cambia los totales.
-- **Cuidado con datos dañados.** Si no se pueden leer, la aplicación avisa y no los sobrescribe.
-
-Los datos pertenecen a un navegador en un dispositivo. Si borras los datos del sitio, se pierden.
+> Los recuerdos viven en un solo navegador y dispositivo. Si borras los datos del sitio, se pierden.
 
 <p align="center">♥ Hecho para las tardes lentas de diciembre ♥</p>

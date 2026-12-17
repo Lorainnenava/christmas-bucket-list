@@ -1,9 +1,11 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Check, Pencil, Plus, Trash2, Undo2 } from 'lucide-react';
-import { Paper, Sticker, StorageError, Title } from '../../components/ui';
+import { Paper, Stamp, Sticker, StorageError, Title } from '../../components/ui';
+import { PixelArt } from '../../components/ui/PixelArt';
 import { useSeason } from '../../hooks/useSeason';
 import type { Activity, ActivityInput } from '../../models';
-import { addActivity, removeActivity, updateActivity } from '../../services/season';
+import { addActivity, removeActivity, updateActivity, visibleActivities } from '../../services/season';
+import { celebrate } from '../../constants/quotes';
 import { dateKey } from '../../utils/date';
 
 const blank: ActivityInput = { name: '', description: '' };
@@ -17,12 +19,19 @@ export function BucketListView() {
   const confirmDialog = useRef<HTMLDialogElement>(null);
   const [toDelete, setToDelete] = useState<Activity | null>(null);
 
+  const [cheer, setCheer] = useState('');
+  const activities = visibleActivities(season);
+  function toggleDone(a: Activity) {
+    const saved = update(s => updateActivity(s, a.id, { completedOn: a.completedOn ? null : dateKey() }));
+    setCheer(saved && !a.completedOn ? celebrate(dateKey()) : '');
+  }
+
   function askDelete(activity: Activity) {
     setToDelete(activity);
     confirmDialog.current?.showModal();
   }
   function confirmDelete() {
-    if (toDelete && update(s => removeActivity(s, toDelete.id))) confirmDialog.current?.close();
+    if (toDelete && update(s => removeActivity(s, toDelete.id, dateKey()))) confirmDialog.current?.close();
   }
 
   /** Sin actividad crea una nueva; con actividad la edita. */
@@ -42,7 +51,7 @@ export function BucketListView() {
   return (
     <>
       {error && <StorageError />}
-      <Paper className="sm:!pl-14">
+      <Paper>
         <header className="flex items-center justify-between gap-4 border-b-4 border-double border-cherry pb-2">
           <div className="flex items-center gap-3">
             <Sticker icon="🎄" />
@@ -50,17 +59,19 @@ export function BucketListView() {
           </div>
           <button type="button" className="btn shrink-0 !p-3" aria-label="Agregar actividad" onClick={() => openModal()}><Plus size={22} /></button>
         </header>
-        {season.activities.length === 0 && <p className="text-center py-8">Aún no hay actividades. Toca el botón + para escribir la primera.</p>}
-        <ul className="divide-y divide-pine/40">
-          {season.activities.map(a => (
-            <li key={a.id} className="flex flex-col sm:flex-row sm:items-center gap-3 py-4">
+        <p role="status" className="text-center text-pine pt-2">{cheer}</p>
+        {activities.length === 0 && <p className="text-center py-8">Aún no hay actividades. Toca el botón + para escribir la primera.</p>}
+        <ul className="ruled">
+          {activities.map(a => (
+            <li key={a.id} className="grid grid-cols-[auto_1fr] sm:flex items-center gap-3 py-4">
+              <span className="box" aria-hidden>{a.completedOn && <PixelArt name="heart" size={14} />}</span>
               <div className="flex-1 min-w-0">
                 <h2 className={`text-xl font-semibold break-words ${a.completedOn ? 'line-through text-pine' : ''}`}>{a.name}</h2>
                 <p className="break-words">{a.description}</p>
-                <p className={`text-sm ${a.completedOn ? 'text-pine' : 'text-cherry'}`}>{a.completedOn ? 'Realizada ♥' : 'Pendiente'}</p>
+                <p className={`text-sm ${a.completedOn ? 'text-pine' : 'text-cherry'}`}>{a.completedOn ? <Stamp /> : 'Pendiente'}</p>
               </div>
-              <div className="flex gap-3 shrink-0">
-                <button type="button" className="btn btn-alt" onClick={() => update(s => updateActivity(s, a.id, { completedOn: a.completedOn ? null : dateKey() }))}>
+              <div className="col-span-2 flex gap-3 shrink-0">
+                <button type="button" className="btn btn-alt" onClick={() => toggleDone(a)}>
                   {a.completedOn ? <Undo2 size={16} /> : <Check size={16} />}{a.completedOn ? 'Deshacer' : 'Hecha'}
                 </button>
                 <button type="button" className="btn" aria-label={`Editar ${a.name}`} onClick={() => openModal(a)}><Pencil size={16} /></button>

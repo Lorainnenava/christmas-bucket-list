@@ -3,18 +3,21 @@ import { Link } from 'react-router-dom';
 import { Paper, Sticker, Title } from '../../components/ui';
 import { ROUTES } from '../../constants';
 import type { useSeason } from '../../hooks/useSeason';
-import { drawForDay, updateActivity } from '../../services/season';
+import { drawForDay, isDecember, updateActivity, visibleActivities } from '../../services/season';
+import { PixelArt } from '../../components/ui/PixelArt';
+import { ChristmasCard } from '../../components/common/ChristmasCard';
+import { celebrate } from '../../constants/quotes';
 
 /** 'idle': sin apertura en curso. 'revealed': se acaba de abrir. */
 type Stage = 'idle' | 'opening' | 'revealed';
 interface Props { store: ReturnType<typeof useSeason>; today: string }
 
 export function DailyActivityView({ store, today }: Props) {
-  const { year, season, error, update } = store;
+  const { season, error, update } = store;
   const [stage, setStage] = useState<Stage>('idle');
   const draw = season.draws[today];
-  const activity = season.activities.find(a => a.id === draw?.activityId);
-  const available = Boolean(draw) || season.activities.some(a => !a.completedOn);
+  const activity = visibleActivities(season).find(a => a.id === draw?.activityId);
+  const available = Boolean(draw) || visibleActivities(season).some(a => !a.completedOn);
 
   useEffect(() => {
     if (stage !== 'opening') return;
@@ -25,6 +28,9 @@ export function DailyActivityView({ store, today }: Props) {
   const open = () => { if (update(s => drawForDay(s, today))) setStage('opening'); };
 
   if (error) return null; // Home muestra el aviso
+  if (!draw && !isDecember(today)) return (
+    <Paper className="text-center"><Sticker icon="❄️" /><Title>Los sobres están guardados</Title><p>Vuelven cada diciembre, del 1 al 31.</p></Paper>
+  );
   if (!available) return (
     <Paper className="text-center">
       <Sticker icon="⛄" /><Title>El sobre está vacío</Title>
@@ -40,22 +46,15 @@ export function DailyActivityView({ store, today }: Props) {
         <>
           <button className={`envelope ${stage === 'opening' ? 'opening' : ''}`} onClick={open} disabled={stage !== 'idle'} aria-label="Abrir el sobre">
             <span className="lace absolute inset-x-4 bottom-8 h-6 bg-cream" />
-            <span className="flap" /><span className="seal">🎀</span>
+            <span className="flap" /><span className="seal sticker"><PixelArt name="heart" size={56} /></span>
           </button>
           <p>Toca el sobre para abrirlo</p>
         </>
       ) : (
         <>
-          <article className="card flex flex-col text-cream" style={stage === 'revealed' ? undefined : { animation: 'none' }}>
-            <h2 className="font-script text-3xl break-words">{activity?.name ?? draw.name}</h2>
-            <div className="lace my-3 flex-1 min-h-24 grid place-items-center rounded-t-full bg-cherry border-2 border-cream">
-              <span className="text-7xl" aria-hidden>🎄</span>
-            </div>
-            <p className="paper !outline-pine text-[#3b2420] p-4 text-sm break-words">{activity?.description ?? draw.description}</p>
-            <p className="text-xs mt-2">♥ Colección Navidad {year} ♥</p>
-          </article>
+          <ChristmasCard date={today} name={draw.name} description={draw.description} done={Boolean(activity?.completedOn)} animate={stage === 'revealed'} />
           {activity && (activity.completedOn
-            ? <p>¡Actividad realizada! 🎁</p>
+            ? <p role="status" className="text-pine">{celebrate(today)}</p>
             : <button className="btn btn-alt" onClick={() => update(s => updateActivity(s, activity.id, { completedOn: today }))}>Marcar como hecha</button>)}
         </>
       )}
