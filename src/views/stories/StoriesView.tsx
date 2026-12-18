@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { BackupPanel } from '../../components/common/BackupPanel';
 import { CardAlbum } from '../../components/common/CardAlbum';
 import { SeasonCalendar } from '../../components/common/SeasonCalendar';
 import { Paper, Progress, Sticker, StorageError, Title } from '../../components/ui';
@@ -9,11 +10,12 @@ import { cardsOf, emptySeason, recapOf } from '../../services/season';
 import { formatDate } from '../../utils/date';
 
 export function StoriesView() {
-  const { year, seasons, error } = useSeason();
+  const { year, seasons, error, reload } = useSeason();
   const today = useToday();
-  if (error) return <StorageError />;
+  if (error) return <><StorageError /><BackupPanel onRestored={reload} /></>;
   const years = [...new Set([year, ...Object.keys(seasons)])].sort().reverse();
   return (
+    <>
     <Paper>
       <Title>Mis Navidades</Title>
       <ul className="shelf grid grid-cols-2 gap-3 items-end">
@@ -32,6 +34,8 @@ export function StoriesView() {
         })}
       </ul>
     </Paper>
+    <BackupPanel onRestored={reload} />
+    </>
   );
 }
 

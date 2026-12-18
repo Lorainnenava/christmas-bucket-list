@@ -99,6 +99,7 @@ Los datos se guardan en `localStorage` con la clave `christmas-bucket-list`, sep
 - Cada año tiene su lista, calendario, cartas y resumen. Del 1 al 6 de enero todavía cuenta para la Navidad anterior.
 - Las temporadas anteriores son de solo lectura.
 - Si los datos no se pueden leer, la app avisa y no los sobrescribe.
+- En **Mis Navidades** puedes **exportar un respaldo** (archivo `.json`) e **importarlo** después, también en otro dispositivo. Importar reemplaza los datos actuales, previa confirmación.
 
 > Los recuerdos viven en un solo navegador y dispositivo. Si borras los datos del sitio, se pierden.
 

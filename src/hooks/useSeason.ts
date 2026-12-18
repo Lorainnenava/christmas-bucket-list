@@ -27,5 +27,5 @@ export function useSeason() {
       return false;
     }
   }
-  return { year, season, seasons: state.data.seasons, error: state.error, update };
+  return { year, season, seasons: state.data.seasons, error: state.error, update, reload: () => setState(read) };
 }
